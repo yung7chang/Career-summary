@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>年薪百萬的夢想職業！？工程師篇｜國中職涯互動繪本</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入繁體中文可愛清晰字體 Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* 自訂漫畫繪本風格樣式 */
+        :root {
+            --cream: #FFFDF5;
+            --warm-yellow: #FFE066;
+            --sky-blue: #74C0FC;
+            --mint-green: #63E6BE;
+            --coral-orange: #FF8787;
+            --ink: #2B2D42;
+            --paper: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #2B2D42;
+            background-image: radial-gradient(#4a4e69 1.5px, transparent 1.5px);
+            background-size: 24px 24px;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+            user-select: none;
+        }
+
+        /* 嚴格 16:9 舞台容器，支援等比例縮放 */
+        #stage-wrapper {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        #stage {
+            width: 1280px;
+            height: 720px;
+            background-color: var(--cream);
+            border: 6px solid var(--ink);
+            border-radius: 32px;
+            box-shadow: 0 18px 0 rgba(0, 0, 0, 0.35), 0 0 0 6px #FFE066;
+            position: relative;
+            overflow: hidden;
+            transform-origin: center center;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* 漫畫網點背景紋理 */
+        .comic-bg-dots {
+            background-image: radial-gradient(rgba(43, 45, 66, 0.08) 2px, transparent 2px);
+            background-size: 20px 20px;
+        }
+
+        /* 漫畫粗框卡片與陰影 */
+        .comic-card {
+            background: var(--paper);
+            border: 4px solid var(--ink);
+            border-radius: 24px;
+            box-shadow: 6px 6px 0 var(--ink);
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .comic-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0 var(--ink);
+        }
+
+        .comic-card:active {
+            transform: translate(3px, 3px);
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+
+        /* 漫畫按鈕 */
+        .comic-btn {
+            border: 4px solid var(--ink);
+            border-radius: 9999px;
+            box-shadow: 4px 4px 0 var(--ink);
+            font-weight: 900;
+            transition: all 0.15s ease;
+            cursor: pointer;
+        }
+
+        .comic-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0 var(--ink);
+        }
+
+        .comic-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0 var(--ink);
+        }
+
+        /* 對話框尾巴 */
+        .speech-bubble {
+            position: relative;
+            background: #FFFFFF;
+            border: 4px solid var(--ink);
+            border-radius: 24px;
+            box-shadow: 5px 5px 0 rgba(43, 45, 66, 0.15);
+        }
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -18px;
+            left: 40px;
+            border-width: 18px 14px 0;
+            border-style: solid;
+            border-color: var(--ink) transparent transparent;
+            display: block;
+            width: 0;
+        }
+        .speech-bubble::before {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 43px;
+            border-width: 14px 11px 0;
+            border-style: solid;
+            border-color: #FFFFFF transparent transparent;
+            display: block;
+            width: 0;
+            z-index: 1;
+        }
+
+        /* 翻卡效果 */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border: 4px solid var(--ink);
+            border-radius: 24px;
+            box-shadow: 6px 6px 0 var(--ink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* 頁面切換動畫 */
+        .slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+            padding: 28px 44px 20px 44px;
+            flex-direction: column;
+            animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .slide.active {
+            display: flex;
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.96) translateY(12px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* 連連看選中與配對狀態 */
+        .match-item {
+            border: 3.5px solid var(--ink);
+            border-radius: 16px;
+            background: #FFFFFF;
+            box-shadow: 4px 4px 0 var(--ink);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .match-item:hover:not(.matched) {
+            transform: translate(-2px, -2px);
+            background: #FFF9DB;
+        }
+        .match-item.selected {
+            background: #FFE066 !important;
+            transform: scale(1.03);
+            box-shadow: 0 0 0 4px #FF8787, 4px 4px 0 var(--ink);
+        }
+        .match-item.matched {
+            cursor: default;
+            opacity: 0.95;
+            box-shadow: 2px 2px 0 var(--ink);
+        }
+        .match-item.wrong {
+            background: #FFC9C9 !important;
+            animation: shake 0.35s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        /* 列印樣式：只列印最後的學習單 */
+        @media print {
+            body {
+                background: white !important;
+                display: block !important;
+                height: auto !important;
+                overflow: visible !important;
+            }
+            #stage-wrapper {
+                padding: 0 !important;
+                display: block !important;
+                height: auto !important;
+            }
+            #stage {
+                transform: none !important;
+                width: 100% !important;
+                height: auto !important;
+                border: none !important;
+                box-shadow: none !important;
+                border-radius: 0 !important;
+            }
+            #top-bar, #bottom-bar, .no-print, .slide:not(#slide-5) {
+                display: none !important;
+            }
+            #slide-5 {
+                display: flex !important;
+                padding: 20px !important;
+            }
+            textarea {
+                border: 2px solid #2B2D42 !important;
+                min-height: 110px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="stage-wrapper">
+    <!-- 1280x720 (16:9) 主舞台 -->
+    <div id="stage" class="comic-bg-dots">
+
+        <!-- 頂部控制列 -->
+        <header id="top-bar" class="flex items-center justify-between px-8 py-3 bg-[#FFE066] border-b-4 border-[#2B2D42] z-20 shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 bg-white border-3 border-[#2B2D42] rounded-full flex items-center justify-center shadow-[2px_2px_0_#2B2D42]" style="border-width:3px;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2D42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="14" rx="2" fill="#74C0FC"/>
+                        <path d="M8 21h8M12 18v3"/>
+                        <path d="M7 10h2m6 0h2m-5 3h2"/>
+                    </svg>
+                </div>
+                <span class="font-black text-[#2B2D42] text-lg tracking-wide">生涯發展教育 × 科技領域｜國中三年級互動繪本</span>
+            </div>
+
+            <!-- 進度條 -->
+            <div class="flex items-center gap-3">
+                <div class="flex gap-2" id="progress-dots">
+                    <!-- 由 JS 生成 -->
+                </div>
+                <span id="page-indicator" class="bg-white border-[3px] border-[#2B2D42] rounded-full px-3 py-0.5 font-black text-sm text-[#2B2D42] shadow-[2px_2px_0_#2B2D42]">1 / 6</span>
+            </div>
+
+            <!-- 音效與全螢幕按鈕 -->
+            <div class="flex items-center gap-2">
+                <button id="sound-toggle" onclick="toggleSound()" class="comic-btn bg-white text-[#2B2D42] px-3 py-1 text-sm flex items-center gap-1" style="border-width:3px; box-shadow:3px 3px 0 #2B2D42;" title="開關音效">
+                    <span id="sound-icon">🔊</span> <span id="sound-text">音效開</span>
+                </button>
+                <button onclick="toggleFullscreen()" class="comic-btn bg-[#63E6BE] text-[#2B2D42] px-3 py-1 text-sm flex items-center gap-1" style="border-width:3px; box-shadow:3px 3px 0 #2B2D42;" title="全螢幕切換">
+                    <span>⛶</span> 全螢幕
+                </button>
+            </div>
+        </header>
+
+        <!-- 內容區域 -->
+        <main class="relative flex-1 overflow-hidden">
+
+            <!-- ==================== 第 0 頁：封面頁 ==================== -->
+            <section id="slide-0" class="slide active justify-center items-center relative">
+                <!-- 裝飾背景圓圈 -->
+                <div class="absolute -top-10 -left-10 w-64 h-64 rounded-full bg-[#74C0FC]/30 border-4 border-dashed border-[#2B2D42]/20"></div>
+                <div class="absolute -bottom-16 -right-10 w-80 h-80 rounded-full bg-[#63E6BE]/30 border-4 border-dashed border-[#2B2D42]/20"></div>
+
+                <div class="grid grid-cols-12 gap-8 items-center w-full max-w-5xl z-10">
+                    <!-- 左側標題 -->
+                    <div class="col-span-7 flex flex-col items-start">
+                        <div class="inline-block bg-[#FF8787] text-white font-black px-5 py-1.5 rounded-full border-4 border-[#2B2D42] shadow-[4px_4px_0_#2B2D42] text-base mb-5 -rotate-2">
+                            ✨ 10 分鐘秒懂科技職涯！
+                        </div>
+                        <h1 class="text-6xl font-black text-[#2B2D42] leading-tight tracking-tight mb-3 drop-shadow-[3px_3px_0_#FFE066]">
+                            年薪百萬的<br>
+                            <span class="text-[#1971C2]">夢想職業！？</span><br>
+                            <span class="inline-block mt-1 bg-[#FFE066] px-4 py-1 border-4 border-[#2B2D42] rounded-2xl shadow-[6px_6px_0_#2B2D42] rotate-1">工程師篇</span>
+                        </h1>
+                        <p class="text-xl font-bold text-[#495057] mt-4 mb-8 bg-white/80 px-4 py-2 rounded-xl border-2 border-[#2B2D42]/20">
+                            跟著「貓咪工程師小麥」一起破解工程師的神秘日常吧！
+                        </p>
+                        <button onclick="goToSlide(1)" class="comic-btn bg-[#63E6BE] hover:bg-[#38D9A9] text-[#2B2D42] text-2xl px-10 py-4 flex items-center gap-3">
+                            <span>🚀 開始探索！</span>
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2B2D42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- 右側可愛漫畫導覽員 SVG 插圖 -->
+                    <div class="col-span-5 flex flex-col items-center relative">
+                        <div class="speech-bubble px-5 py-3 mb-4 text-center max-w-xs -rotate-1">
+                            <p class="font-black text-[#2B2D42] text-lg">嗨！你未來想當<br><span class="text-[#E8590C]">科技大神</span>嗎？點我開始！</p>
+                        </div>
+                        <div class="float-anim cursor-pointer" onclick="goToSlide(1)">
+                            <!-- 戴眼鏡的工程師小貓 SVG -->
+                            <svg width="310" height="310" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- 光環背景 -->
+                                <circle cx="150" cy="155" r="120" fill="#FFE066" stroke="#2B2D42" stroke-width="6"/>
+                                <!-- 身體與帽T -->
+                                <path d="M75 265 C75 205, 225 205, 225 265 Z" fill="#74C0FC" stroke="#2B2D42" stroke-width="6" stroke-linejoin="round"/>
+                                <!-- 帽T抽繩 -->
+                                <path d="M135 220 L135 250 M165 220 L165 250" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+                                <!-- 耳朵 -->
+                                <path d="M88 125 L75 65 L128 95 Z" fill="#FFFFFF" stroke="#2B2D42" stroke-width="6" stroke-linejoin="round"/>
+                                <path d="M92 115 L85 80 L115 98 Z" fill="#FFC9C9"/>
+                                <path d="M212 125 L225 65 L172 95 Z" fill="#FFFFFF" stroke="#2B2D42" stroke-width="6" stroke-linejoin="round"/>
+                                <path d="M208 115 L215 80 L185 98 Z" fill="#FFC9C9"/>
+                                <!-- 貓頭 -->
+                                <ellipse cx="150" cy="150" rx="75" ry="62" fill="#FFFFFF" stroke="#2B2D42" stroke-width="6"/>
+                                <!-- 腮紅 -->
+                                <ellipse cx="102" cy="164" rx="12" ry="7" fill="#FF8787" opacity="0.6"/>
+                                <ellipse cx="198" cy="164" rx="12" ry="7" fill="#FF8787" opacity="0.6"/>
+                                <!-- 大圓眼鏡 -->
+                                <circle cx="122" cy="145" r="22" fill="#E7F5FF" stroke="#2B2D42" stroke-width="5"/>
+                                <circle cx="178" cy="145" r="22" fill="#E7F5FF" stroke="#2B2D42" stroke-width="5"/>
+                                <path d="M144 145 L156 145" stroke="#2B2D42" stroke-width="5" stroke-linecap="round"/>
+                                <!-- 眼睛 -->
+                                <circle cx="122" cy="145" r="7" fill="#2B2D42"/>
+                                <circle cx="119" cy="142" r="2.5" fill="#FFFFFF"/>
+                                <circle cx="178" cy="145" r="7" fill="#2B2D42"/>
+                                <circle cx="175" cy="142" r="2.5" fill="#FFFFFF"/>
+                                <!-- 鼻子與微笑 -->
+                                <path d="M145 162 L155 162 L150 168 Z" fill="#FF8787" stroke="#2B2D42" stroke-width="2"/>
+                                <path d="M138 175 Q144 182 150 175 Q156 182 162 175" stroke="#2B2D42" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                <!-- 貓手拿筆電 -->
+                                <rect x="95" y="218" width="110" height="62" rx="8" fill="#495057" stroke="#2B2D42" stroke-width="5"/>
+                                <rect x="103" y="226" width="94" height="46" rx="4" fill="#63E6BE"/>
+                                <!-- 筆電上的貼紙/愛心 -->
+                                <circle cx="150" cy="249" r="10" fill="#FFE066" stroke="#2B2D42" stroke-width="3"/>
+                                <path d="M146 249 L149 252 L155 246" stroke="#2B2D42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- 小手 -->
+                                <ellipse cx="95" cy="250" rx="14" ry="12" fill="#FFFFFF" stroke="#2B2D42" stroke-width="4"/>
+                                <ellipse cx="205" cy="250" rx="14" ry="12" fill="#FFFFFF" stroke="#2B2D42" stroke-width="4"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 第 1 關：科技相關的職業有哪些？ ==================== -->
+            <section id="slide-1" class="slide">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <span class="bg-[#74C0FC] text-[#2B2D42] font-black px-3 py-1 rounded-full border-[3px] border-[#2B2D42] text-sm shadow-[2px_2px_0_#2B2D42]">第 1 關</span>
+                        <h2 class="text-4xl font-black text-[#2B2D42] mt-1">科技相關的職業有哪些？</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="job-read-progress" class="bg-[#63E6BE] border-[3px] border-[#2B2D42] rounded-full px-4 py-1.5 font-black text-[#2B2D42] shadow-[3px_3px_0_#2B2D42]">閱讀進度：0 / 6</span>
+                        <div class="bg-[#FFF9DB] border-[3px] border-[#2B2D42] rounded-2xl px-4 py-2 shadow-[4px_4px_0_#2B2D42] flex items-center gap-2">
+                            <span class="text-2xl">👆</span>
+                            <span class="font-bold text-[#2B2D42]">點點看每一張職業小卡！</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 張科技職業小卡 -->
+                <div class="grid grid-cols-3 gap-5 flex-1">
+                    <!-- 工程師 -->
+                    <button id="job-card-engineer" onclick="openJobModal('engineer')" class="comic-card relative p-5 bg-[#E7F5FF] flex flex-col items-center justify-center text-center group">
+                        <span class="read-badge hidden absolute top-3 right-3 bg-[#63E6BE] text-[#2B2D42] text-xs font-black px-2.5 py-1 rounded-full border-[3px] border-[#2B2D42] shadow-[2px_2px_0_#2B2D42] rotate-3">✓ 已閱讀</span>
+                        <div class="w-20 h-20 rounded-full bg-white border-4 border-[#2B2D42] flex items-center justify-center text-4xl mb-3 shadow-[3px_3px_0_#2B2D42] group-hover:scale-110 transition">
+                            💻
+                        </div>
+                        <h3 class="text-2xl font-black text-[#2B2D42]">工程師</h3>
+                        <p class="card-cta text-sm font-bold text-[#1971C2] mt-1 bg-white px-3 py-0.5 rounded-full border-2 border-[#2B2D42]">點我看介紹</p>
+                    </button>
+
+                    <!-- 分析師 -->
+                    <button id="job-card-analyst" onclick="openJobModal('analyst')" class="comic-card relative p-5 bg-[#E6FCF5] flex flex-col items-center justify-center text-center group">
+                        <span class="read-badge hidden absolute top-3 right-3 bg-[#63E6BE] text-[#2B2D42] text-xs font-black px-2.5 py-1 rounded-full border-[3px] border-[#2B2D42] shadow-[2px_2px_0_#2B2D42] rotate-3">✓ 已閱讀</span>
+                        <div class="w-20 h-20 rounded-full bg-white border-4 border-[#2B2D42] flex items-center justify-center text-4xl mb-3 shadow-[3px_3px_0_#2B2D42] group-hover:scale-110 transition">
+                            📊
+                        </div>
+                        <h3 class="text-2xl font-black text-[#2B2D42]">分析師</h3>
+                        <p class="card-cta text-sm font-bold text-[#0CA678] mt-1 bg-white px-3 py-0.5 rounded-full border-2 border-[#2B2D42]">點我看介紹</p>
+                    </button>
+
+                    <!-- 作業員 -->
+                    <button id="job-card-operator" onclick="openJobModal('operator')" class="comic-card relative p-5 bg-[#FFF9DB] flex flex-col items-center justify-center text-center group">
+                        <span class="read-badge hidden absolute top-3 right-3 bg-[#63E6BE] text-[#2B2D42] text-xs font-black px-2.5 py-1 rounded-full border-[3px] border-[#2B2D42] shadow-[2px_2px_0_#2B2D42] rotate-3">✓ 已閱讀</span>
+                        <div class="w-20 h-20 rounded-full bg-white border-4 border-[#2B2D42] flex items-center justify-center text-4xl mb-3 shadow-[3px_3px_0_#2B2D42] group-hover:scale-110 transition">
+                            🏭
+                        </div>
+                        <h3 class="text-2xl font-black text-[#2B2D42]">作業員</h3>
+                        <p class="card-cta text-sm font-bold text-[#F08C00] mt-1 bg-white px-3 py-0.5 rounded-full border-2 border-[#2B2D42]">點我看介紹</p>
+                    </button>
+
+                    <!-- 顧問 -->
+                    <button id="job-card-consultant" onclick="openJobModal('consultant')" class="comic-card relative p-5 bg-[#FFF0F6] flex flex-col items-center justify-center text-center group">
+                        <span class="read-badge hidden absolute top-3 right-3 bg-[#63E6BE] text-[#2B2D42] text-xs font-black px-2.5 py-1 rounded-full border-[3px] border-[#2B2D42] shadow-[2px_2px_0_#2B2D42] rotate-3">✓ 已閱讀</span>
+                        <div class="w-20 h-20 rounded-full bg-white border-4 border-[#2B2D42] flex items-center justify-center text-4xl mb-3 shadow-[3px_3px_0_#2B2D42] group-hover:scale-110 transition">
+                            🧠
+                        </div>
+                        <h3 class="text-2xl font-black text-[#2B2D42]">顧問</h3>
+                        <p class="card-cta text-sm font-bold text-[#D6336C] mt-1 bg-white px-3 py-0.5 rounded-full border-2 border-[#2B2D42]">點我看介紹</p>
+                    </button>
+
+                    <!-- 技術專員 -->
+                    <button id="job-card-specialist" onclick="openJobModal('specialist')" class="comic-card relative p-5 bg-[#F3F0FF] flex flex-col items-center justify-center text-center group">
+                        <span class="read-badge hidden absolute top-3 right-3 bg-[#63E6BE] text-[#2B2D42] text-xs font-black px-2.5 py-1 rounded-full border-[3px] border-[#2B2D42] shadow-[2px_2px_0_#2B2D42] rotate-3">✓ 已閱讀</span>
+                        <div class="w-20 h-20 rounded-full bg-white border-4 border-[#2B2D42] flex items-center justify-center text-4xl mb-3 shadow-[3px_3px_0_#2B2D42] group-hover:scale-110 transition">
+                            🛠️
+                        </div>
+                        <h3 class="text-2xl font-black text-[#2B2D42]">技術專員</h3>
+                        <p class="card-cta text-sm font-bold text-[#6741D9] mt-1 bg-white px-3 py-0.5 rounded-full border-2 border-[#2B2D42]">點我看介紹</p>
+                    </button>
+
+                    <!-- 管理員 -->
+                    <button id="job-card-admin" onclick="openJobModal('admin')" class="comic-card relative p-5 bg-[#FFF4E6] flex flex-col items-center justify-center text-center group">
+                        <span class="read-badge hidden absolute top-3 right-3 bg-[#63E6BE] text-[#2B2D42] text-xs font-black px-2.5 py-1 rounded-full border-[3px] border-[#2B2D42] shadow-[2px_2px_0_#2B2D42] rotate-3">✓ 已閱讀</span>
+                        <div class="w-20 h-20 rounded-full bg-white border-4 border-[#2B2D42] flex items-center justify-center text-4xl mb-3 shadow-[3px_3px_0_#2B2D42] group-hover:scale-110 transition">
+                            🛡️
+                        </div>
+                        <h3 class="text-2xl font-black text-[#2B2D42]">管理員</h3>
+                        <p class="card-cta text-sm font-bold text-[#E8590C] mt-1 bg-white px-3 py-0.5 rounded-full border-2 border-[#2B2D42]">點我看介紹</p>
+                    </button>
+                </div>
+
+                <!-- 彈出漫畫對話框 -->
+                <div id="job-modal" class="hidden fixed inset-0 bg-black/50 z-40 flex items-center justify-center p-4" onclick="closeJobModal()">
+                    <div class="comic-card bg-[#FFFDF5] max-w-lg w-full p-7 relative text-center" onclick="event.stopPropagation()">
+                        <button onclick="closeJobModal()" class="comic-btn absolute -top-4 -right-4 w-11 h-11 bg-[#FF8787] text-white text-xl flex items-center justify-center" title="關閉">✕</button>
+                        <div id="modal-emoji" class="text-6xl mb-3 bg-[#FFE066] w-24 h-24 rounded-full border-4 border-[#2B2D42] flex items-center justify-center mx-auto shadow-[4px_4px_0_#2B2D42]">💻</div>
+                        <h3 id="modal-title" class="text-3xl font-black text-[#2B2D42] mb-3">職業名稱</h3>
+                        <p id="modal-desc" class="text-lg font-bold text-[#495057] leading-relaxed bg-white p-4 rounded-2xl border-3 border-[#2B2D42] mb-4" style="border-width:3px;"></p>
+                        <p id="modal-example" class="text-base font-black text-[#1971C2] bg-[#E7F5FF] px-4 py-2 rounded-xl border-2 border-[#2B2D42] mb-5"></p>
+                        <button onclick="closeJobModal()" class="comic-btn bg-[#63E6BE] text-[#2B2D42] px-8 py-2 text-lg">我知道了！ ✓</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 第 2 關：工程師大家族（翻卡互動 - 8張對應第4關） ==================== -->
+            <section id="slide-2" class="slide">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <span class="bg-[#63E6BE] text-[#2B2D42] font-black px-3 py-1 rounded-full border-[3px] border-[#2B2D42] text-sm shadow-[2px_2px_0_#2B2D42]">第 2 關</span>
+                        <h2 class="text-3xl font-black text-[#2B2D42] mt-1">年薪百萬的夢想職業！？工程師大家族（8 大種類）</h2>
+                    </div>
+                    <div class="bg-[#FFF9DB] border-[3px] border-[#2B2D42] rounded-2xl px-4 py-1.5 shadow-[4px_4px_0_#2B2D42] flex items-center gap-2">
+                        <span class="text-xl">🔄</span>
+                        <span class="font-bold text-[#2B2D42] text-sm">點擊卡片翻面，認識與第 4 關對應的 8 位工程師！</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-4 gap-4 flex-1">
+                    <!-- 1. 軟體工程師 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#74C0FC]">
+                                <span class="flip-badge hidden absolute top-2.5 right-2.5 bg-white text-[#099268] text-xs font-black px-2 py-0.5 rounded-full border-2 border-[#2B2D42]">✓ 已翻閱</span>
+                                <div class="text-5xl mb-2 bg-white w-20 h-20 rounded-full border-4 border-[#2B2D42] flex items-center justify-center shadow-[3px_3px_0_#2B2D42]">🧑‍💻</div>
+                                <h3 class="text-xl font-black text-[#2B2D42]">軟體工程師</h3>
+                                <span class="mt-2 bg-white/90 px-3 py-0.5 rounded-full text-xs font-black border-2 border-[#2B2D42]">點我翻牌</span>
+                            </div>
+                            <div class="flip-card-back bg-white">
+                                <span class="bg-[#74C0FC] px-2.5 py-0.5 rounded-full font-black text-xs border-2 border-[#2B2D42] mb-1.5">核心絕招</span>
+                                <h3 class="text-xl font-black text-[#1971C2] mb-1.5">軟體工程師</h3>
+                                <p class="text-base font-bold text-[#2B2D42] leading-snug">系統程式開發、寫程式，<br>負責資料傳送處理！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. SRE工程師 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#63E6BE]">
+                                <span class="flip-badge hidden absolute top-2.5 right-2.5 bg-white text-[#099268] text-xs font-black px-2 py-0.5 rounded-full border-2 border-[#2B2D42]">✓ 已翻閱</span>
+                                <div class="text-5xl mb-2 bg-white w-20 h-20 rounded-full border-4 border-[#2B2D42] flex items-center justify-center shadow-[3px_3px_0_#2B2D42]">🛡️</div>
+                                <h3 class="text-xl font-black text-[#2B2D42]">SRE工程師</h3>
+                                <span class="mt-2 bg-white/90 px-3 py-0.5 rounded-full text-xs font-black border-2 border-[#2B2D42]">點我翻牌</span>
+                            </div>
+                            <div class="flip-card-back bg-white">
+                                <span class="bg-[#63E6BE] px-2.5 py-0.5 rounded-full font-black text-xs border-2 border-[#2B2D42] mb-1.5">網站守護者</span>
+                                <h3 class="text-xl font-black text-[#099268] mb-1.5">SRE工程師</h3>
+                                <p class="text-base font-bold text-[#2B2D42] leading-snug">維護網站穩定運作、<br>不會受到攻擊！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. 硬體工程師 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#FFE066]">
+                                <span class="flip-badge hidden absolute top-2.5 right-2.5 bg-white text-[#099268] text-xs font-black px-2 py-0.5 rounded-full border-2 border-[#2B2D42]">✓ 已翻閱</span>
+                                <div class="text-5xl mb-2 bg-white w-20 h-20 rounded-full border-4 border-[#2B2D42] flex items-center justify-center shadow-[3px_3px_0_#2B2D42]">🔌</div>
+                                <h3 class="text-xl font-black text-[#2B2D42]">硬體工程師</h3>
+                                <span class="mt-2 bg-white/90 px-3 py-0.5 rounded-full text-xs font-black border-2 border-[#2B2D42]">點我翻牌</span>
+                            </div>
+                            <div class="flip-card-back bg-white">
+                                <span class="bg-[#FFE066] px-2.5 py-0.5 rounded-full font-black text-xs border-2 border-[#2B2D42] mb-1.5">核心絕招</span>
+                                <h3 class="text-xl font-black text-[#E67700] mb-1.5">硬體工程師</h3>
+                                <p class="text-base font-bold text-[#2B2D42] leading-snug">產品電子電路與相關<br>電子設備研究開發設計！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. MIS工程師 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#FFA94D]">
+                                <span class="flip-badge hidden absolute top-2.5 right-2.5 bg-white text-[#099268] text-xs font-black px-2 py-0.5 rounded-full border-2 border-[#2B2D42]">✓ 已翻閱</span>
+                                <div class="text-5xl mb-2 bg-white w-20 h-20 rounded-full border-4 border-[#2B2D42] flex items-center justify-center shadow-[3px_3px_0_#2B2D42]">🖥️</div>
+                                <h3 class="text-xl font-black text-[#2B2D42]">MIS工程師</h3>
+                                <span class="mt-2 bg-white/90 px-3 py-0.5 rounded-full text-xs font-black border-2 border-[#2B2D42]">點我翻牌</span>
+                            </div>
+                            <div class="flip-card-back bg-white">
+                                <span class="bg-[#FFA94D] px-2.5 py-0.5 rounded-full font-black text-xs border-2 border-[#2B2D42] mb-1.5">資訊大總管</span>
+                                <h3 class="text-xl font-black text-[#D9480F] mb-1.5">MIS工程師</h3>
+                                <p class="text-base font-bold text-[#2B2D42] leading-snug">維護公司軟硬體設施正常<br>及 IT 相關設施或產品！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. 機構工程師 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#FF8787]">
+                                <span class="flip-badge hidden absolute top-2.5 right-2.5 bg-white text-[#099268] text-xs font-black px-2 py-0.5 rounded-full border-2 border-[#2B2D42]">✓ 已翻閱</span>
+                                <div class="text-5xl mb-2 bg-white w-20 h-20 rounded-full border-4 border-[#2B2D42] flex items-center justify-center shadow-[3px_3px_0_#2B2D42]">⚙️</div>
+                                <h3 class="text-xl font-black text-[#2B2D42]">機構工程師</h3>
+                                <span class="mt-2 bg-white/90 px-3 py-0.5 rounded-full text-xs font-black border-2 border-[#2B2D42]">點我翻牌</span>
+                            </div>
+                            <div class="flip-card-back bg-white">
+                                <span class="bg-[#FF8787] text-white px-2.5 py-0.5 rounded-full font-black text-xs border-2 border-[#2B2D42] mb-1.5">核心絕招</span>
+                                <h3 class="text-xl font-black text-[#E03131] mb-1.5">機構工程師</h3>
+                                <p class="text-base font-bold text-[#2B2D42] leading-snug">把設計過的產品做成實體、<br>外觀與結構評估！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. APP工程師 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#B197FC]">
+                                <span class="flip-badge hidden absolute top-2.5 right-2.5 bg-white text-[#099268] text-xs font-black px-2 py-0.5 rounded-full border-2 border-[#2B2D42]">✓ 已翻閱</span>
+                                <div class="text-5xl mb-2 bg-white w-20 h-20 rounded-full border-4 border-[#2B2D42] flex items-center justify-center shadow-[3px_3px_0_#2B2D42]">📱</div>
+                                <h3 class="text-xl font-black text-[#2B2D42]">APP工程師</h3>
+                                <span class="mt-2 bg-white/90 px-3 py-0.5 rounded-full text-xs font-black border-2 border-[#2B2D42]">點我翻牌</span>
+                            </div>
+                            <div class="flip-card-back bg-white">
+                                <span class="bg-[#B197FC] px-2.5 py-0.5 rounded-full font-black text-xs border-2 border-[#2B2D42] mb-1.5">核心絕招</span>
+                                <h3 class="text-xl font-black text-[#6741D9] mb-1.5">APP工程師</h3>
+                                <p class="text-base font-bold text-[#2B2D42] leading-snug">開發軟體在手機上運行<br>（手機應用程式）！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 7. AI工程師 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#F783AC]">
+                                <span class="flip-badge hidden absolute top-2.5 right-2.5 bg-white text-[#099268] text-xs font-black px-2 py-0.5 rounded-full border-2 border-[#2B2D42]">✓ 已翻閱</span>
+                                <div class="text-5xl mb-2 bg-white w-20 h-20 rounded-full border-4 border-[#2B2D42] flex items-center justify-center shadow-[3px_3px_0_#2B2D42]">🤖</div>
+                                <h3 class="text-xl font-black text-[#2B2D42]">AI工程師</h3>
+                                <span class="mt-2 bg-white/90 px-3 py-0.5 rounded-full text-xs font-black border-2 border-[#2B2D42]">點我翻牌</span>
+                            </div>
+                            <div class="flip-card-back bg-white">
+                                <span class="bg-[#F783AC] text-white px-2.5 py-0.5 rounded-full font-black text-xs border-2 border-[#2B2D42] mb-1.5">核心絕招</span>
+                                <h3 class="text-xl font-black text-[#C2255C] mb-1.5">AI工程師</h3>
+                                <p class="text-base font-bold text-[#2B2D42] leading-snug">設計有效率的演算法、<br>處理大量資料數據！</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. 韌體工程師 -->
+                    <div class="flip-card" onclick="flipCard(this)">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front bg-[#A9E34B]">
+                                <span class="flip-badge hidden absolute top-2.5 right-2.5 bg-white text-[#099268] text-xs font-black px-2 py-0.5 rounded-full border-2 border-[#2B2D42]">✓ 已翻閱</span>
+                                <div class="text-5xl mb-2 bg-white w-20 h-20 rounded-full border-4 border-[#2B2D42] flex items-center justify-center shadow-[3px_3px_0_#2B2D42]">🧠</div>
+                                <h3 class="text-xl font-black text-[#2B2D42]">韌體工程師</h3>
+                                <span class="mt-2 bg-white/90 px-3 py-0.5 rounded-full text-xs font-black border-2 border-[#2B2D42]">點我翻牌</span>
+                            </div>
+                            <div class="flip-card-back bg-white">
+                                <span class="bg-[#A9E34B] px-2.5 py-0.5 rounded-full font-black text-xs border-2 border-[#2B2D42] mb-1.5">軟硬溝通橋樑</span>
+                                <h3 class="text-xl font-black text-[#5C940D] mb-1.5">韌體工程師</h3>
+                                <p class="text-base font-bold text-[#2B2D42] leading-snug">設計控制硬體的<br>驅動程式！</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 第 3 關：工程師的迷思大破解（O/X） ==================== -->
+            <section id="slide-3" class="slide">
+                <div class="flex items-center justify-between mb-4">
+                    <div>
+                        <span class="bg-[#FF8787] text-white font-black px-3 py-1 rounded-full border-[3px] border-[#2B2D42] text-sm shadow-[2px_2px_0_#2B2D42]">第 3 關</span>
+                        <h2 class="text-4xl font-black text-[#2B2D42] mt-1">工程師的迷思大破解！（O / X 快問快答）</h2>
+                    </div>
+                    <button onclick="resetMyths()" class="comic-btn bg-white text-[#2B2D42] px-4 py-1.5 text-sm">
+                        🔄 全部重答
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-5 flex-1">
+                    <!-- 迷思 1 -->
+                    <div id="myth-0" class="comic-card p-5 bg-white flex flex-col justify-between">
+                        <div>
+                            <span class="bg-[#FFE066] font-black text-sm px-3 py-0.5 rounded-full border-2 border-[#2B2D42]">迷思 1</span>
+                            <h3 class="text-2xl font-black text-[#2B2D42] mt-2">工程師的數理都很好？</h3>
+                        </div>
+                        <div class="myth-actions flex gap-4 mt-3">
+                            <button onclick="answerMyth(0, 'O')" class="comic-btn flex-1 bg-[#E7F5FF] hover:bg-[#74C0FC] py-3 text-2xl text-[#1971C2]">⭕ O (對)</button>
+                            <button onclick="answerMyth(0, 'X')" class="comic-btn flex-1 bg-[#FFF5F5] hover:bg-[#FF8787] py-3 text-2xl text-[#E03131]">❌ X (錯)</button>
+                        </div>
+                        <div class="myth-result hidden mt-3 p-3 rounded-xl border-[3px] border-[#2B2D42] bg-[#E6FCF5]">
+                            <p class="font-black text-[#099268] text-lg">答案是：❌ 不一定喔！</p>
+                            <p class="font-bold text-[#2B2D42] text-sm mt-1">很多工程師更看重邏輯思考、溝通合作與解決問題的能力，不一定每個人都是數理學霸！</p>
+                        </div>
+                    </div>
+
+                    <!-- 迷思 2 -->
+                    <div id="myth-1" class="comic-card p-5 bg-white flex flex-col justify-between">
+                        <div>
+                            <span class="bg-[#FFE066] font-black text-sm px-3 py-0.5 rounded-full border-2 border-[#2B2D42]">迷思 2</span>
+                            <h3 class="text-2xl font-black text-[#2B2D42] mt-2">工程師每天加班熬夜、經常爆肝？</h3>
+                        </div>
+                        <div class="myth-actions flex gap-4 mt-3">
+                            <button onclick="answerMyth(1, 'O')" class="comic-btn flex-1 bg-[#E7F5FF] hover:bg-[#74C0FC] py-3 text-2xl text-[#1971C2]">⭕ O (對)</button>
+                            <button onclick="answerMyth(1, 'X')" class="comic-btn flex-1 bg-[#FFF5F5] hover:bg-[#FF8787] py-3 text-2xl text-[#E03131]">❌ X (錯)</button>
+                        </div>
+                        <div class="myth-result hidden mt-3 p-3 rounded-xl border-[3px] border-[#2B2D42] bg-[#E6FCF5]">
+                            <p class="font-black text-[#099268] text-lg">答案是：❌ 不一定喔！</p>
+                            <p class="font-bold text-[#2B2D42] text-sm mt-1">只有專案趕工或系統突發故障時比較忙，現在很多科技公司都很重視準時下班與生活平衡！</p>
+                        </div>
+                    </div>
+
+                    <!-- 迷思 3 -->
+                    <div id="myth-2" class="comic-card p-5 bg-white flex flex-col justify-between">
+                        <div>
+                            <span class="bg-[#FFE066] font-black text-sm px-3 py-0.5 rounded-full border-2 border-[#2B2D42]">迷思 3</span>
+                            <h3 class="text-2xl font-black text-[#2B2D42] mt-2">工程師薪水優渥，年薪都破百萬？</h3>
+                        </div>
+                        <div class="myth-actions flex gap-4 mt-3">
+                            <button onclick="answerMyth(2, 'O')" class="comic-btn flex-1 bg-[#E7F5FF] hover:bg-[#74C0FC] py-3 text-2xl text-[#1971C2]">⭕ O (對)</button>
+                            <button onclick="answerMyth(2, 'X')" class="comic-btn flex-1 bg-[#FFF5F5] hover:bg-[#FF8787] py-3 text-2xl text-[#E03131]">❌ X (錯)</button>
+                        </div>
+                        <div class="myth-result hidden mt-3 p-3 rounded-xl border-[3px] border-[#2B2D42] bg-[#E6FCF5]">
+                            <p class="font-black text-[#099268] text-lg">答案是：❌ 不一定喔！</p>
+                            <p class="font-bold text-[#2B2D42] text-sm mt-1">薪水會依照公司規模、年資與專業領域不同而有差異，不是剛畢業每一位都破百萬喔！</p>
+                        </div>
+                    </div>
+
+                    <!-- 迷思 4 -->
+                    <div id="myth-3" class="comic-card p-5 bg-white flex flex-col justify-between">
+                        <div>
+                            <span class="bg-[#FFE066] font-black text-sm px-3 py-0.5 rounded-full border-2 border-[#2B2D42]">迷思 4</span>
+                            <h3 class="text-2xl font-black text-[#2B2D42] mt-2">工程師都會寫程式，都會修電腦？</h3>
+                        </div>
+                        <div class="myth-actions flex gap-4 mt-3">
+                            <button onclick="answerMyth(3, 'O')" class="comic-btn flex-1 bg-[#E7F5FF] hover:bg-[#74C0FC] py-3 text-2xl text-[#1971C2]">⭕ O (對)</button>
+                            <button onclick="answerMyth(3, 'X')" class="comic-btn flex-1 bg-[#FFF5F5] hover:bg-[#FF8787] py-3 text-2xl text-[#E03131]">❌ X (錯)</button>
+                        </div>
+                        <div class="myth-result hidden mt-3 p-3 rounded-xl border-[3px] border-[#2B2D42] bg-[#E6FCF5]">
+                            <p class="font-black text-[#099268] text-lg">答案是：❌ 當然不是！</p>
+                            <p class="font-bold text-[#2B2D42] text-sm mt-1">工程師分工非常細！像是機構工程師專門畫結構設計圖，不一定會寫程式，也不一定會修電腦喔！</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 第 4 關：工程師工作大解密（連連看） ==================== -->
+            <section id="slide-4" class="slide">
+                <div class="flex items-center justify-between mb-1.5 shrink-0">
+                    <div>
+                        <span class="bg-[#B197FC] text-white font-black px-3 py-0.5 rounded-full border-[3px] border-[#2B2D42] text-xs shadow-[2px_2px_0_#2B2D42]">第 4 關</span>
+                        <h2 class="text-2xl font-black text-[#2B2D42] mt-0.5">工程師工作大解密！（互動連連看挑戰）</h2>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="match-score" class="bg-[#FFE066] border-[3px] border-[#2B2D42] rounded-full px-4 py-1 font-black text-sm text-[#2B2D42]">已配對：0 / 8</span>
+                        <button onclick="showMatchAnswers()" class="comic-btn bg-[#74C0FC] text-[#2B2D42] px-4 py-1 text-sm">👀 查看答案</button>
+                        <button onclick="initMatchingGame()" class="comic-btn bg-white text-[#2B2D42] px-4 py-1 text-sm">🔄 重新挑戰</button>
+                    </div>
+                </div>
+
+                <p class="text-xs font-bold text-[#495057] mb-1.5 shrink-0">💡 玩法：先點選左邊的「工程師」，再點選右邊對應的「主要工作」，配對成功就會變色並打勾！</p>
+
+                <div class="grid grid-cols-12 gap-4 flex-1 items-stretch min-h-0 overflow-hidden pb-1">
+                    <!-- 左邊：工程師 -->
+                    <div id="match-left" class="col-span-4 flex flex-col gap-1.5 h-full min-h-0">
+                        <!-- JS 生成 -->
+                    </div>
+
+                    <!-- 中間提示符號 -->
+                    <div class="col-span-1 flex flex-col items-center justify-center text-[#2B2D42]/40 font-black text-4xl select-none">
+                        ⇄
+                    </div>
+
+                    <!-- 右邊：主要工作（隨機順序） -->
+                    <div id="match-right" class="col-span-7 flex flex-col gap-1.5 h-full min-h-0">
+                        <!-- JS 生成 -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== 第 5 關：想想看！我的未來藍圖（互動學習單） ==================== -->
+            <section id="slide-5" class="slide">
+                <div class="flex items-center justify-between mb-3">
+                    <div>
+                        <span class="bg-[#FFE066] text-[#2B2D42] font-black px-3 py-1 rounded-full border-[3px] border-[#2B2D42] text-sm shadow-[2px_2px_0_#2B2D42]">第 5 關｜完結篇</span>
+                        <h2 class="text-3xl font-black text-[#2B2D42] mt-1">想想看！我的未來藍圖（互動學習單）</h2>
+                    </div>
+                    <!-- 學生資訊 -->
+                    <div class="flex items-center gap-2 bg-white border-[3px] border-[#2B2D42] rounded-2xl px-3 py-1.5 shadow-[3px_3px_0_#2B2D42]">
+                        <span class="font-black text-sm">班級</span>
+                        <input id="stu-class" type="text" placeholder="901" class="w-12 border-b-2 border-[#2B2D42] text-center font-bold outline-none bg-transparent">
+                        <span class="font-black text-sm">座號</span>
+                        <input id="stu-num" type="text" placeholder="01" class="w-10 border-b-2 border-[#2B2D42] text-center font-bold outline-none bg-transparent">
+                        <span class="font-black text-sm">姓名</span>
+                        <input id="stu-name" type="text" placeholder="王小明" class="w-20 border-b-2 border-[#2B2D42] text-center font-bold outline-none bg-transparent">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 flex-1">
+                    <div class="bg-[#E7F5FF] border-4 border-[#2B2D42] rounded-2xl p-3.5 shadow-[4px_4px_0_#2B2D42]">
+                        <label class="block font-black text-lg text-[#2B2D42] mb-1">1. 若是未來想從事科技產業，你應該具備什麼能力？</label>
+                        <textarea id="ans-1" rows="2" placeholder="例如：邏輯思考、團隊合作、寫程式、英文能力、持續學習..." class="w-full rounded-xl border-2 border-[#2B2D42] p-2.5 font-bold text-[#2B2D42] outline-none focus:bg-[#FFF9DB] resize-none"></textarea>
+                    </div>
+
+                    <div class="bg-[#E6FCF5] border-4 border-[#2B2D42] rounded-2xl p-3.5 shadow-[4px_4px_0_#2B2D42]">
+                        <label class="block font-black text-lg text-[#2B2D42] mb-1">2. 要是你想成為一名工程師，那你現在應該要怎麼做？</label>
+                        <textarea id="ans-2" rows="2" placeholder="例如：多接觸資訊科技課程、練習解決問題、探索自己有興趣的領域..." class="w-full rounded-xl border-2 border-[#2B2D42] p-2.5 font-bold text-[#2B2D42] outline-none focus:bg-[#FFF9DB] resize-none"></textarea>
+                    </div>
+
+                    <div class="bg-[#FFF0F6] border-4 border-[#2B2D42] rounded-2xl p-3.5 shadow-[4px_4px_0_#2B2D42]">
+                        <label class="block font-black text-lg text-[#2B2D42] mb-1">3. 你覺得工程師是個什麼樣的職業？請寫下你的看法。</label>
+                        <textarea id="ans-3" rows="2" placeholder="寫下你對工程師的新認識與想法吧！" class="w-full rounded-xl border-2 border-[#2B2D42] p-2.5 font-bold text-[#2B2D42] outline-none focus:bg-[#FFF9DB] resize-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- 底部按鈕列 -->
+                <div class="no-print flex items-center justify-between mt-3">
+                    <div class="flex items-center gap-2 bg-[#FFE066] border-[3px] border-[#2B2D42] rounded-full px-4 py-1.5 font-black text-[#2B2D42]">
+                        <span class="text-xl">🏅</span> 恭喜你完成科技職涯探索！
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="saveWorksheet()" class="comic-btn bg-[#74C0FC] text-[#2B2D42] px-5 py-2 text-base">
+                            🖨️ 儲存學習單 (列印 / PDF)
+                        </button>
+                        <button onclick="downloadHtmlFile()" class="comic-btn bg-[#63E6BE] text-[#2B2D42] px-5 py-2 text-base">
+                            💾 下載本頁 HTML 檔案
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 底部導覽列 -->
+        <footer id="bottom-bar" class="flex items-center justify-between px-8 py-2.5 bg-white border-t-4 border-[#2B2D42] z-20 shrink-0">
+            <button id="prev-btn" onclick="prevSlide()" class="comic-btn bg-[#F1F3F5] text-[#2B2D42] px-6 py-1.5 text-base disabled:opacity-40 disabled:cursor-not-allowed">
+                ⬅ 上一頁
+            </button>
+            <div class="text-sm font-bold text-[#495057]">
+                💡 小提示：也可以用鍵盤的 <span class="bg-[#FFE066] px-1.5 py-0.5 rounded border-2 border-[#2B2D42] font-black">←</span> <span class="bg-[#FFE066] px-1.5 py-0.5 rounded border-2 border-[#2B2D42] font-black">→</span> 方向鍵切換頁面喔！
+            </div>
+            <button id="next-btn" onclick="nextSlide()" class="comic-btn bg-[#FFE066] text-[#2B2D42] px-6 py-1.5 text-base disabled:opacity-40 disabled:cursor-not-allowed">
+                下一頁 ➡
+            </button>
+        </footer>
+
+    </div>
+</div>
+
+<!-- 通知提示 Toast -->
+<div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 bg-[#2B2D42] text-white font-black px-6 py-3 rounded-full border-4 border-[#FFE066] shadow-lg z-50 opacity-0 pointer-events-none transition-opacity duration-300 text-lg">
+    提示訊息
+</div>
+
+<script>
+    // ==================== 基本狀態與縮放設定 ====================
+    const totalSlides = 6;
+    let currentSlide = 0;
+    let soundEnabled = true;
+
+    // 16:9 等比例自動縮放，適應各種電腦與平板螢幕
+    function resizeStage() {
+        const stage = document.getElementById('stage');
+        const wrapper = document.getElementById('stage-wrapper');
+        const targetW = 1280;
+        const targetH = 720;
+        const availW = wrapper.clientWidth - 24;
+        const availH = wrapper.clientHeight - 24;
+        const scale = Math.min(availW / targetW, availH / targetH);
+        stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', resizeStage);
+
+    // ==================== 簡易音效合成器 (Web Audio API，不依賴外部音檔) ====================
+    let audioCtx = null;
+    function playSound(type) {
+        if (!soundEnabled) return;
+        try {
+            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            const now = audioCtx.currentTime;
+
+            if (type === 'click') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            } else if (type === 'correct') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523, now);
+                osc.frequency.setValueAtTime(659, now + 0.08);
+                osc.frequency.setValueAtTime(784, now + 0.16);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+                osc.start(now);
+                osc.stop(now + 0.32);
+            } else if (type === 'wrong') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(220, now);
+                osc.frequency.linearRampToValueAtTime(160, now + 0.18);
+                gain.gain.setValueAtTime(0.12, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+                osc.start(now);
+                osc.stop(now + 0.24);
+            }
+        } catch (e) {}
+    }
+
+    function toggleSound() {
+        soundEnabled = !soundEnabled;
+        document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+        document.getElementById('sound-text').textContent = soundEnabled ? '音效開' : '音效關';
+        if (soundEnabled) playSound('click');
+    }
+
+    function toggleFullscreen() {
+        playSound('click');
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+        } else {
+            document.exitFullscreen();
+        }
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.style.opacity = '1';
+        setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+    }
+
+    // ==================== 頁面導覽邏輯 ====================
+    function buildProgressDots() {
+        const container = document.getElementById('progress-dots');
+        container.innerHTML = '';
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.className = `w-4 h-4 rounded-full border-2 border-[#2B2D42] transition-all ${i === currentSlide ? 'bg-[#FF8787] scale-125' : 'bg-white hover:bg-[#74C0FC]'}`;
+            dot.onclick = () => goToSlide(i);
+            dot.title = `跳至第 ${i + 1} 頁`;
+            container.appendChild(dot);
+        }
+    }
+
+    function goToSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+        playSound('click');
+        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+        document.getElementById(`slide-${index}`).classList.add('active');
+        currentSlide = index;
+        document.getElementById('page-indicator').textContent = `${currentSlide + 1} / ${totalSlides}`;
+        document.getElementById('prev-btn').disabled = currentSlide === 0;
+        document.getElementById('next-btn').disabled = currentSlide === totalSlides - 1;
+        buildProgressDots();
+    }
+
+    function nextSlide() { goToSlide(currentSlide + 1); }
+    function prevSlide() { goToSlide(currentSlide - 1); }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+        if (e.key === 'ArrowRight') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // ==================== 第 1 關：科技職業彈窗 ====================
+    const jobData = {
+        engineer: {
+            emoji: '💻',
+            title: '工程師',
+            desc: '負責設計、開發與測試各種科技產品，像是電腦程式、手機 App、AI 模型或電子硬體，是科技世界的發明家！',
+            example: '🌟 常見種類：軟體、硬體、機構、APP、AI、韌體工程師'
+        },
+        analyst: {
+            emoji: '📊',
+            title: '分析師',
+            desc: '就像科技界的偵探！負責收集並研究大量的資料與數據，從中找出規律，幫助公司做出更聰明的決定。',
+            example: '🌟 常見種類：數據分析師、系統分析師、資安分析師'
+        },
+        operator: {
+            emoji: '🏭',
+            title: '作業員',
+            desc: '在科技工廠與生產線上擔任重要角色，負責操作精密機器設備、組裝零件與檢查產品品質。',
+            example: '🌟 常見場所：半導體晶圓廠、電腦組裝廠、電子廠'
+        },
+        consultant: {
+            emoji: '🧠',
+            title: '顧問',
+            desc: '擁有豐富經驗的科技軍師！負責幫企業診斷問題、規劃最適合的科技解決方案與發展方向。',
+            example: '🌟 常見種類：IT 顧問、資訊安全顧問、數位轉型顧問'
+        },
+        specialist: {
+            emoji: '🛠️',
+            title: '技術專員',
+            desc: '專門處理特定技術問題的達人，負責設備維護、技術支援與協助客戶解決產品使用上的疑難雜症。',
+            example: '🌟 常見種類：技術支援專員、網路技術專員、設備專員'
+        },
+        admin: {
+            emoji: '🛡️',
+            title: '管理員',
+            desc: '公司數位世界的大管家！負責管理伺服器、資料庫、帳號權限與網路安全，確保系統每天都正常運作。',
+            example: '🌟 常見種類：系統管理員、資料庫管理員、網管人員'
+        }
+    };
+
+    const readJobs = new Set();
+
+    function openJobModal(key) {
+        playSound('click');
+        const info = jobData[key];
+        document.getElementById('modal-emoji').textContent = info.emoji;
+        document.getElementById('modal-title').textContent = info.title;
+        document.getElementById('modal-desc').textContent = info.desc;
+        document.getElementById('modal-example').textContent = info.example;
+        document.getElementById('job-modal').classList.remove('hidden');
+
+        // 標記該職業卡片為「已閱讀」
+        if (!readJobs.has(key)) {
+            readJobs.add(key);
+            const card = document.getElementById(`job-card-${key}`);
+            if (card) {
+                card.classList.add('border-[#0CA678]', 'bg-[#E6FCF5]/60');
+                const badge = card.querySelector('.read-badge');
+                if (badge) badge.classList.remove('hidden');
+                const cta = card.querySelector('.card-cta');
+                if (cta) {
+                    cta.textContent = '已完成閱讀 ✓';
+                    cta.classList.add('bg-[#63E6BE]', 'text-[#2B2D42]');
+                }
+            }
+            const progressEl = document.getElementById('job-read-progress');
+            if (progressEl) {
+                progressEl.textContent = `閱讀進度：${readJobs.size} / 6`;
+                if (readJobs.size === 6) {
+                    showToast('🎉 太棒了！第 1 關所有科技職業都閱讀完畢囉！');
+                }
+            }
+        }
+    }
+
+    function closeJobModal() {
+        playSound('click');
+        document.getElementById('job-modal').classList.add('hidden');
+    }
+
+    // ==================== 第 2 關：翻卡 ====================
+    function flipCard(el) {
+        playSound('click');
+        el.classList.toggle('flipped');
+        const badge = el.querySelector('.flip-badge');
+        if (badge) badge.classList.remove('hidden');
+    }
+
+    // ==================== 第 3 關：迷思是非題 ====================
+    function answerMyth(id, choice) {
+        const card = document.getElementById(`myth-${id}`);
+        const actions = card.querySelector('.myth-actions');
+        const result = card.querySelector('.myth-result');
+        actions.classList.add('hidden');
+        result.classList.remove('hidden');
+        if (choice === 'X') {
+            playSound('correct');
+            showToast('🎉 答對了！成功破解一個工程師迷思！');
+        } else {
+            playSound('wrong');
+            showToast('💡 原來如此！其實答案是 X 喔！');
+        }
+    }
+
+    function resetMyths() {
+        playSound('click');
+        for (let i = 0; i < 4; i++) {
+            const card = document.getElementById(`myth-${i}`);
+            card.querySelector('.myth-actions').classList.remove('hidden');
+            card.querySelector('.myth-result').classList.add('hidden');
+        }
+    }
+
+    // ==================== 第 4 關：8 種工程師連連看 ====================
+    const matchPairs = [
+        { id: 0, left: '軟體工程師', right: '開發軟體，資料傳送處理', color: '#74C0FC' },
+        { id: 1, left: 'SRE工程師', right: '維護網站不會受到攻擊', color: '#63E6BE' },
+        { id: 2, left: '硬體工程師', right: '研究開發相關電子設備', color: '#FFE066' },
+        { id: 3, left: 'MIS工程師', right: '維護公司軟硬體設施正常及IT相關設施或產品', color: '#FFA94D' },
+        { id: 4, left: '機構工程師', right: '把設計過的產品做成實體、打造喜歡的商品', color: '#FF8787' },
+        { id: 5, left: 'APP工程師', right: '開發軟體在手機上運行', color: '#B197FC' },
+        { id: 6, left: 'AI工程師', right: '設計更有效率的演算法、處理大量資料數據', color: '#F783AC' },
+        { id: 7, left: '韌體工程師', right: '設計控制硬體驅動程式', color: '#A9E34B' }
+    ];
+
+    let selectedLeft = null;
+    let selectedRight = null;
+    let matchedCount = 0;
+
+    function shuffle(arr) {
+        return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function initMatchingGame() {
+        selectedLeft = null;
+        selectedRight = null;
+        matchedCount = 0;
+        updateMatchScore();
+
+        const leftContainer = document.getElementById('match-left');
+        const rightContainer = document.getElementById('match-right');
+        leftContainer.innerHTML = '';
+        rightContainer.innerHTML = '';
+
+        matchPairs.forEach(pair => {
+            const btn = document.createElement('button');
+            btn.className = 'match-item flex-1 min-h-0 w-full px-4 py-1 text-left font-black text-lg text-[#2B2D42] flex items-center justify-between leading-tight';
+            btn.dataset.id = pair.id;
+            btn.innerHTML = `<span>${pair.left}</span><span class="status-icon text-lg"></span>`;
+            btn.onclick = () => selectMatch('left', btn);
+            leftContainer.appendChild(btn);
+        });
+
+        shuffle(matchPairs).forEach(pair => {
+            const btn = document.createElement('button');
+            btn.className = 'match-item flex-1 min-h-0 w-full px-4 py-1 text-left font-bold text-base text-[#2B2D42] flex items-center justify-between leading-tight';
+            btn.dataset.id = pair.id;
+            btn.innerHTML = `<span>${pair.right}</span><span class="status-icon text-lg"></span>`;
+            btn.onclick = () => selectMatch('right', btn);
+            rightContainer.appendChild(btn);
+        });
+    }
+
+    function selectMatch(side, el) {
+        if (el.classList.contains('matched')) return;
+        playSound('click');
+
+        if (side === 'left') {
+            if (selectedLeft) selectedLeft.classList.remove('selected');
+            selectedLeft = el;
+            el.classList.add('selected');
+        } else {
+            if (selectedRight) selectedRight.classList.remove('selected');
+            selectedRight = el;
+            el.classList.add('selected');
+        }
+
+        if (selectedLeft && selectedRight) {
+            const idL = parseInt(selectedLeft.dataset.id);
+            const idR = parseInt(selectedRight.dataset.id);
+            if (idL === idR) {
+                playSound('correct');
+                const color = matchPairs[idL].color;
+                [selectedLeft, selectedRight].forEach(item => {
+                    item.classList.remove('selected');
+                    item.classList.add('matched');
+                    item.style.backgroundColor = color;
+                    item.querySelector('.status-icon').textContent = '✅';
+                });
+                matchedCount++;
+                updateMatchScore();
+                if (matchedCount === matchPairs.length) {
+                    showToast('🎊 太厲害了！全部 8 種工程師都配對成功！');
+                }
+            } else {
+                playSound('wrong');
+                const l = selectedLeft;
+                const r = selectedRight;
+                l.classList.add('wrong');
+                r.classList.add('wrong');
+                setTimeout(() => {
+                    l.classList.remove('selected', 'wrong');
+                    r.classList.remove('selected', 'wrong');
+                }, 400);
+            }
+            selectedLeft = null;
+            selectedRight = null;
+        }
+    }
+
+    function updateMatchScore() {
+        document.getElementById('match-score').textContent = `已配對：${matchedCount} / 8`;
+    }
+
+    function showMatchAnswers() {
+        playSound('correct');
+        const leftItems = document.querySelectorAll('#match-left .match-item');
+        const rightItems = document.querySelectorAll('#match-right .match-item');
+        matchPairs.forEach(pair => {
+            leftItems.forEach(item => {
+                if (parseInt(item.dataset.id) === pair.id) {
+                    item.classList.add('matched');
+                    item.classList.remove('selected');
+                    item.style.backgroundColor = pair.color;
+                    item.querySelector('.status-icon').textContent = '✅';
+                }
+            });
+            rightItems.forEach(item => {
+                if (parseInt(item.dataset.id) === pair.id) {
+                    item.classList.add('matched');
+                    item.classList.remove('selected');
+                    item.style.backgroundColor = pair.color;
+                    item.querySelector('.status-icon').textContent = '✅';
+                }
+            });
+        });
+        matchedCount = 8;
+        updateMatchScore();
+        showToast('👀 已幫你標示出正確答案的相同顏色囉！');
+    }
+
+    // ==================== 第 5 關：學習單儲存與下載 HTML ====================
+    function saveWorksheet() {
+        playSound('click');
+        showToast('準備列印或儲存為 PDF...');
+        setTimeout(() => window.print(), 300);
+    }
+
+    function downloadHtmlFile() {
+        playSound('correct');
+        // 將目前輸入的學習單文字同步寫入屬性，下載後開啟也能保留內容
+        ['stu-class', 'stu-num', 'stu-name'].forEach(id => {
+            const el = document.getElementById(id);
+            el.setAttribute('value', el.value);
+        });
+        ['ans-1', 'ans-2', 'ans-3'].forEach(id => {
+            const el = document.getElementById(id);
+            el.textContent = el.value;
+        });
+
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const name = document.getElementById('stu-name').value || '我的';
+        a.href = url;
+        a.download = `工程師職涯探索_${name}學習單.html`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('💾 已下載包含你作答內容的 HTML 檔案！');
+    }
+
+    // 初始化
+    window.addEventListener('load', () => {
+        resizeStage();
+        buildProgressDots();
+        initMatchingGame();
+        document.getElementById('prev-btn').disabled = true;
+    });
+</script>
+</body>
+</html>
